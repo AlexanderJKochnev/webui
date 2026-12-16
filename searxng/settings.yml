@@ -1,0 +1,9 @@
+use_default_settings: true
+server:
+  secret_key: "change-me-to-random-string"
+  bind_address: "0.0.0.0"
+  port: 8080
+search:
+  formats:
+    - html
+    - json   # ← 必须
