@@ -1,8 +1,14 @@
 use_default_settings: true
+
+general:
+  instance_name: "My SearXNG"
+  contact_url: "mailto:admin@example.com"  # Уберет ошибки загрузки Wikipedia, Wikidata и OSM
+
 server:
-  secret_key: "change-me-to-random-string"
+  secret_key: "S1iIXpgsZgyQPmiVHDkB8UgyKAj868"
   bind_address: "0.0.0.0"
   port: 8080
+  limiter: false  # Отключает проверку botdetection и требование заголовков X-Forwarded-For
 search:
   formats:
     - html
