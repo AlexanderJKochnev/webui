@@ -1,0 +1,39 @@
+services:
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    container_name: open-webui
+    # ports:
+    #   - "3000:8080"
+    volumes:
+      - ${BIND_VOLUMES}/${COMPOSE_PROJECT_NAME}/open-webui:/app/backend/data
+    environment:
+      - SEARXNG_QUERY_URL=${SEARXNG_QUERY_URL}
+      - OPENAI_API_BASE_URL=${OPENAI_API_BASE_URL}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    networks:
+      - nginx_gateway_shared_network
+      - vllm_network
+    depends_on:
+      - searxng
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: searxng
+    volumes:
+      - ${BIND_VOLUMES}/${COMPOSE_PROJECT_NAME}/searxng:/etc/searxng:rw
+    networks:
+      - nginx_gateway_shared_network
+      - vllm_network
+
+networks:
+  nginx_gateway_shared_network:
+    driver: bridge
+    external: true
+  vllm_network:
+    name: vllm_network
+    driver: bridge
+    external: true
+
+volumes:
+  open-webui:
+  searxng:
